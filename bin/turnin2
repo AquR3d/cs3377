@@ -1,0 +1,51 @@
+#!/bin/bash
+
+section=$(echo "$0" | rev | cut -c1)
+
+if [ $# -lt 1 ]
+then
+    echo "Usage: turnin a<n> [source files ...]"
+    exit 1
+fi
+
+hw=$(echo "$1" | tr 'A-Z' 'a-z')
+if [ ! -e ~veerasam/."$hw" ]
+then
+    echo "$1 is not accepted. Contact your instructor for help."
+    exit 2
+fi
+
+if [ $# -eq 1 ]
+then
+    cd ~veerasam/."$hw" || exit 3
+    if grep -q "$USER" list.txt
+	then
+        grep "$USER" list.txt | cut -c32-44
+    else
+        echo "No submissions so far!"
+    fi
+    exit 0
+fi
+
+ts=$(date +%Y%m%d%H%M%S)
+
+shift
+echo 'Packaging the following files:'
+rm -rf ~/"${USER}${hw}"
+mkdir ~/"${USER}${hw}"
+cp "$@" ~/"${USER}${hw}"
+cd ~/"${USER}${hw}" || exit 4
+tar cvf ~/"${USER}${hw}.tar" *
+
+if [ $? -eq 0 ]
+then
+    randNum=$(myrand 1 10000)
+    cp ~/"${USER}${hw}.tar" ~veerasam/."$hw"/"${USER}_${ts}_${randNum}_${section}.tar" &> /dev/null
+    rm -rf ~/"${USER}${hw}.tar" ~/"${USER}${hw}"
+    chmod 444 ~veerasam/."$hw"/"${USER}_${ts}_${randNum}_${section}.tar" &> /dev/null
+
+    echo "$hw has been turned in for ${USER}. Best wishes!"
+else
+    echo "Your HW was NOT submitted!"
+    echo "Check your filenames and issue the command again."
+fi

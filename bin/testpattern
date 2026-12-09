@@ -1,0 +1,27 @@
+#! /bin/bash
+
+make -f ~veerasam/Makefile clean 2>/dev/null 
+make -f ~veerasam/Makefile diagonal2
+diagonal2 I love CS3377! > /dev/null
+echo diagonal2 I love CS3377! 
+od -c diagonal2.out
+if [ `ls -l diagonal2.out | cut -f5 -d' '` -eq 768 ] 
+then
+	cmp diagonal2.out ~veerasam/bin/pattern/first.out 
+	if [ $? -eq 0 ]
+	then
+		diagonal2 Jey Veerasamy CS professor UTDallas > /dev/null
+		echo diagonal2 Jey Veerasamy CS professor UTDallas 
+		od -c diagonal2.out
+		if [ `ls -l diagonal2.out | cut -f5 -d' '` -eq 1280 ] 
+		then
+			cmp diagonal2.out ~veerasam/bin/pattern/second.out
+			if [ $? -eq 0 ] 
+			then
+				echo diagonal2 passed.
+				exit 0
+			fi
+		fi
+	fi
+fi
+echo diagonal2 failed.

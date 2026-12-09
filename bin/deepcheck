@@ -1,0 +1,8 @@
+#! /bin/bash
+if [ `find $* -mindepth 3 | wc -l` -gt 0 ]
+then
+	echo we have output!
+else
+	echo no output!
+fi
+

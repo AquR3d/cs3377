@@ -1,0 +1,14 @@
+checkfd.c : check whether a given fd is a FIFO or not!
+checkfname.c : check whether a given filename is a FIFO or not!
+mkstemp.c : make a gauranteed new temp file!
+qclient.c : simple client that reads one line from server and prints
+qclient2.c : same as qclient.c
+qclient3.c : client that optionally accepts # of quotes as one more param in cmd line
+qclient4.c : client is conversational - repeatedly ask for a quote #
+qclient5.c : generic one - uses 2 processes - one to read from user, 2nd to read from server
+qserver.c :  basic simple server
+qserver2.c : create server-child for each client, avoids bad clients blocking server
+qserver3.c : supports sending multiple quotes
+qserver4.c : supports conversation with the client
+qserver5.c : more enhancements - supports quote range
+quotes.txt : quote bank read by servers.

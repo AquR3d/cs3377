@@ -1,0 +1,23 @@
+#! /bin/bash
+
+number=$1
+# if user did not give number in command line,
+# prompt the user and get it!
+if [ -z "$number" ] 
+then
+	echo -n 'Enter a number: '
+	read number
+fi
+
+for i in {2..20}
+do
+	# printf "%3d * %3d = %5d\n" $i $number `expr $i \* $number`
+	printf "%3d * %3d = %5d\n" $i $number $((i * number))
+done
+# i=2
+# while [ $i -lt 21 ]
+# do
+	# echo "$i * $number = " `expr $i \* $number`
+	# printf "%3d * %3d = %5d\n" $i $number `expr $i \* $number`
+	# ((i++))
+# done

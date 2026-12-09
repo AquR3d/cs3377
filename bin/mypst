@@ -1,0 +1,30 @@
+#! /bin/bash
+
+# use pid provided in the command line, if not, use current pid
+pid=$1
+if [ -z $pid ]   # not provided in command line?
+then 
+	pid=$$       # if so, use current pid
+fi
+
+# validate pid!
+line=`ps -f --no-header -p $pid`
+if [ -z "$line" ]
+then 
+	echo $pid is invalid PID.
+	exit 10
+fi
+
+while [ $pid -gt 0 ]
+do
+	# find the information for process pid and display it
+	line=`ps -f --no-header -p $pid`
+	user=`echo $line | cut -f1 -d' '`
+	cmd=`echo $line | cut -f8- -d' '`
+	printf "%8d %8s (%s)\n" $pid $user "$cmd"
+	# then move up - assign parent's process id --> pid
+	pid=`echo $line | cut -f3 -d' '`
+done
+
+# veerasam  377069  362445  0 12:14 pts/0    00:00:00 vim mypst
+#    f1       f2      f3   f4  f5   f6       f7       f8-

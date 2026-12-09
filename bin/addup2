@@ -1,0 +1,13 @@
+#! /bin/bash
+
+total=0
+echo -n "Enter values: "
+while read line
+do
+	for value in $line
+	do
+		total=`expr $total + $value`
+	done
+	echo Total so far: $total
+    echo -n "Enter values: "
+done

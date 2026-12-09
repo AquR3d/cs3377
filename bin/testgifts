@@ -1,0 +1,38 @@
+#! /bin/bash
+make -f ~veerasam/Makefile clean >/dev/null 2>&1
+make -f ~veerasam/Makefile gifts1 gifts2 gifts3
+for cmd in gifts1 gifts2 gifts3 `ls gifts4 2>/dev/null`
+do
+	rm -rf gift*.txt gift*.dat
+	echo Testing $cmd ...
+	for file in ~veerasam/bin/datagifts/cmd?
+	do
+		parms=`cat $file`
+		output=`$cmd $parms`
+		output=`echo $output`
+		outref=`cat $file.out`
+		outref=`echo $outref`
+		if [ "$output" != "$outref" ] 
+		then
+			echo output mismatch:
+			echo Command: $cmd $parms
+			echo "  Output:"  $output
+			echo Expected: $outref
+			echo
+		fi
+	done
+	rm -rf gift*.txt gift*.dat
+done
+
+echo Concerns: No output means all good!
+grep -H "" gifts1.c | egrep -w -H "open|write|fwrite" 
+grep -H "" gifts2.c gifts3.c | egrep -w -H fprintf  | grep -v stderr 
+grep -H "" gifts2.c | egrep -w -H fwrite 
+grep -H "" gifts3.c | egrep -w -H write 
+grep -H "" gifts2.c | egrep -w -H fopen 
+grep -H "" gifts3.c | egrep -w -H open 
+grep -H "" gifts2.c | egrep -w -H struct 
+if [ `grep -H "" gifts3.c | grep struct | wc -l` -eq 0 ] 
+then
+	echo struct not used in gifts3.
+fi

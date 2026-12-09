@@ -1,0 +1,17 @@
+#! /bin/bash
+
+# prompt & get user name & greet!
+echo -n "What is your name? "
+read name
+echo Welcome $name!
+
+# get user's age and say something nice!
+echo -n "Enter your age: "
+read age
+if [ $age -lt 50 ]
+then
+	echo "$age? You are fast & furious!"
+else
+	echo "$age? You are old & wise!"
+fi
+

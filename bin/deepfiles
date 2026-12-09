@@ -1,0 +1,20 @@
+#! /bin/bash
+
+TMPFILE=/tmp/$USER$$
+find $* 2>/dev/null | grep / > $TMPFILE
+
+# find the lines with max # of /
+depth=2
+while [ `cut -f$depth -d/ $TMPFILE | grep -v '^$' | wc -l` -gt 0 ]
+do
+	((depth++))
+done
+((depth--))
+
+echo Max depth: $depth
+# cut -f$depth -d/ $TMPFILE | grep -v '^$'
+for n in `cut -f$depth -d/ $TMPFILE | grep -n -v '^$' | cut -f1 -d:`
+do
+	sed -n ${n}p $TMPFILE
+done
+rm -rf $TMPFILE

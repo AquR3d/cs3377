@@ -1,0 +1,15 @@
+#! /bin/bash
+for i in {2..15}
+do
+	for name in `cut -f$i -d, $1 | sed 's/;/\n/g' | sort | uniq`
+	do
+		x=`grep -c $name $1`
+		y=`expr 25 - $x + 3`
+		if [ $y -gt 25 ]
+		then
+			y=25
+		fi
+		echo $name $y $x `grep $name $1 | cut -f1 -d,` | sed 's/\/2025//g'
+	done
+	echo
+done

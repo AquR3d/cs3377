@@ -1,0 +1,17 @@
+#! /bin/bash
+
+TMPFILE=/tmp/$USER$$
+find $* 2>/dev/null | grep / >$TMPFILE
+depth=1
+while [ `cut -f${depth}- -d/ $TMPFILE | grep -v "^$" | wc -l` -gt 0 ]
+do
+	((depth++))
+done
+((depth--))
+
+for lineNum in `cut -f$depth -d/ $TMPFILE | cat -n | sed 's/\t/:/' | grep -v ":$" | cut -f1 -d:`
+do
+        head -$lineNum $TMPFILE | tail -1
+done
+
+rm -f $TMPFILE

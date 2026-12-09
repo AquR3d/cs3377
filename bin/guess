@@ -1,0 +1,19 @@
+#! /bin/bash
+number=`expr $RANDOM % 100 + 1`
+guess=0
+counter=0
+while [ $number -ne $guess ]
+do
+	echo -n "Enter your guess: "
+	read guess
+	if [ $guess -lt $number ]
+	then
+		echo Go higher!
+	fi
+	if [ $guess -gt $number ]
+	then
+		echo Go lower!
+	fi
+	((counter++))
+done
+echo Hurray! You guessed it in $counter tries.

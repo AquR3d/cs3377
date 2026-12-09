@@ -1,0 +1,89 @@
+#! /bin/bash
+
+echo Testing recursive.c ...
+if [ `grep fork recursive.c | wc -l` -gt 0 ] 
+then
+	echo "fork() should not be used in recursive.c"
+	echo "use regular recursion with one process."
+	exit 1
+fi
+
+rm -f recursive
+gcc -g -lm recursive.c -o recursive
+
+count=0
+fail=0
+
+for s in '2 2 4' '1 1 1 1 4' '5 2 10 7 6' '1 2 3 0' '3 3 3 7'
+do
+	((count++))
+	echo Testing $s
+	s1=`recursive $s | sort | tr \* x`
+	s1=`echo $s1`
+	s2=`~veerasam/bin/a7/recursive $s | sort | tr \* x`
+	s2=`echo $s2`
+	if [ "$s1" != "$s2" ]
+	then
+		echo Output wrong for $s
+		((fail++))
+	fi
+done
+
+s=`expr $RANDOM % 5 + 1`
+for i in {2..12}
+do
+	((count++))
+	for j in {2..$i}
+	do
+		s="$s `expr $RANDOM % 5 + 1`"
+	done
+	echo Testing $s
+	# if [ `recursive $s | wc -l` -ne `solutiona7 $s | wc -l` ] 
+	s1=`recursive $s | sort | tr \* x`
+	s1=`echo $s1`
+	s2=`~veerasam/bin/a7/recursive $s | sort | tr \* x`
+	s2=`echo $s2`
+	if [ "$s1" != "$s2" ]
+	then
+		echo Output wrong for $s
+		((fail++))
+	fi
+done
+
+s=`expr $RANDOM % 12 + 1`
+for i in {2..12}
+do
+	((count++))
+	for j in {2..$i}
+	do
+		s="$s `expr $RANDOM % 12 + 1`"
+	done
+	echo Testing $s
+	# if [ `recursive $s | wc -l` -ne `solutiona7 $s | wc -l` ] 
+	s1=`recursive $s | sort | tr \* x`
+	s1=`echo $s1`
+	s2=`~veerasam/bin/a7/recursive $s | sort | tr \* x`
+	s2=`echo $s2`
+	if [ "$s1" != "$s2" ]
+	then
+		echo Output wrong for $s
+		((fail++))
+	fi
+done
+
+echo $count tests, $fail failed.
+
+echo "Testing change.c .... No error messages means good! (commands are OK)"
+if [ `grep fork change.c | wc -l` -eq 0 ] 
+then
+	echo "fork() should be used in change.c"
+	exit 1
+fi
+rm -f change
+gcc -g -lm change.c -o change
+echo change 10
+change 10 | ~veerasam/bin/a7/change.py 10 4
+echo change 23
+change 23 | ~veerasam/bin/a7/change.py 23 9
+echo change 71
+change 37 | ~veerasam/bin/a7/change.py 37 24

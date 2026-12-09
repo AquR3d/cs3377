@@ -1,0 +1,4 @@
+string="$0"
+last_char="${string: -1}"
+echo "$last_char"
+echo "${string: -1}"

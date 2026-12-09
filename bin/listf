@@ -1,0 +1,23 @@
+#! /bin/bash
+for dir in `find .a* -type d -newer ~/bin/testfsb | grep -v /old`
+do
+	cd $dir
+	umask 022
+	ls -l *.tar | cut -f1 -d_ >list.txt
+	files=`ls -ld ./* | grep -v ^d | grep -v veerasam | grep _ | cut -f2- -d/`
+	umask 066
+	if [ -n "$files" ] 
+	then
+		/bin/rm -f x
+		for f in $files
+		do
+			if [ -f $f ] 
+			then
+				cp $f x
+				/bin/rm -f $f
+				mv x $f
+			fi
+		done
+	fi
+	cd ~
+done

@@ -1,0 +1,13 @@
+#! /bin/bash
+
+# fullname=`finger $LOGNAME | head -1 | cut -d: -f3`
+# echo Hello, $fullname
+echo Hello, `pinky $LOGNAME | tail -1 | cut -c9-27`
+echo -n "Enter your age: "
+read age
+if [ $age -lt 50 ]
+then
+	echo "You are fast & furious!"
+else
+	echo "You are wise & old."
+fi

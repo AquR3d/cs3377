@@ -1,0 +1,13 @@
+#! /bin/bash
+
+pgm1=${1:-cowfind1} 
+pgm2=${2:-cowfind2} 
+echo "           $pgm1  $pgm2"
+for i in {1..10}
+do
+	t1=`(time $pgm1 < $i.in  >/dev/null) 2>&1`
+	t2=`(time $pgm2 < $i.in  >/dev/null) 2>&1`
+	# echo "Input $i: `echo $t1 | cut -f2 -d' '` `echo $t2 | cut -f2 -d' '`"
+	# let us use printf for better formatting of output!
+	printf "Input %2d: %9s %9s\n" $i `echo $t1 | cut -f2 -d' '` `echo $t2 | cut -f2 -d' '`
+done

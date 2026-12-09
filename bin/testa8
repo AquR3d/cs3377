@@ -1,0 +1,23 @@
+#! /bin/bash
+rm -rf calculator >/dev/null 2>&1
+make -f ~veerasam/Makefile calculator
+
+np1=`ps -f | wc -l`
+TMPFILE=/tmp/a8$USER$$
+for inputFile in ~veerasam/bin/dataa8/*.txt 
+do
+	echo "calculator $inputFile > $TMPFILE"
+	calculator $inputFile > $TMPFILE
+	outputFile=`echo $inputFile | sed 's/txt/out/'`
+	diff $outputFile $TMPFILE
+	if [ $? -eq 0 ]
+	then
+		echo Passed.
+	fi
+done
+np2=`ps -f | wc -l`
+if [ $np2 -gt $np1 ] 
+then
+	echo "looks like you left `expr $np2 - $np1` children hanging!"
+fi
+rm -rf $TMPFILE

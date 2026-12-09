@@ -1,0 +1,7 @@
+#! /bin/bash
+
+echo Hello, `finger $LOGNAME | head -1 | cut -d: -f3`
+echo This is my first script
+echo I am hungry
+echo because it is 11:30!
+echo This is enough for now.

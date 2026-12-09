@@ -1,0 +1,14 @@
+#! /bin/bash
+# Usage: testa2 <program>
+correct=0
+for i in {1..10}
+do
+	output=`$1 < ~veerasam/bin/dataa2/$i.in`
+	reference=`cat ~veerasam/bin/dataa2/$i.out`
+	printf "Input %2d : Program outputs: %10d Reference: %10d\n" $i $output $reference
+	if [ $output -eq $reference ]
+	then
+		((correct++))
+	fi
+done
+echo $correct passed, `expr 10 - $correct` failed.

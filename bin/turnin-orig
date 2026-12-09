@@ -1,0 +1,46 @@
+#! /bin/tcsh
+
+set student=`whoami`
+if ($#argv < 1) then
+	echo "Usage: turnin a<n> [source files ...]"
+	exit 1
+endif
+
+set hw=`echo $1 | tr A-Z a-z`
+
+if (! -e ~veerasam/.$hw) then
+	echo "$1 is not accepted. Contact your instructor for help."
+	exit 2
+endif
+
+if ($#argv == 1) then
+	cd ~veerasam/.$hw
+	if (`grep $student list.txt | wc -l` > 0) then
+		grep $student list.txt | cut -c37-49
+	else 
+		echo No submissions so far!
+	endif
+	exit 0
+endif
+
+set ts=`date +%Y%m%d%H%M%S`
+
+shift
+echo 'Packaging the following files:'
+rm -rf ~/$student$hw
+mkdir ~/$student$hw
+cp $* ~/$student$hw
+cd ~/$student$hw
+tar cvf ~/$student$hw.tar *
+if ($? == 0) then
+	set randNum=`myrand 1 10000`
+	set tarFileName=~veerasam/.$hw/${student}_${ts}_${randNum}.tar
+	/bin/cp ~/$student$hw.tar $tarFileName >& /dev/null
+	/bin/rm -rf ~/$student$hw.tar ~/$student$hw
+	/bin/chmod 444 $tarFileName >& /dev/null
+
+	echo "$hw has been turned in. Best wishes!"
+else
+	echo "Your HW was NOT submitted!"
+	echo "Check your filenames and issue the command again."
+endif

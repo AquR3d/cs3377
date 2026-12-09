@@ -1,0 +1,25 @@
+#! /bin/bash
+
+rm -rf dblocks
+make -f ~veerasam/Makefile dblocks
+tests=0
+passed=0
+for x in `cat ~veerasam/bin/datafsb/data.txt`
+do
+	((tests++))
+	expected=`db-solution $x | cut -f2 -d' '`
+	result=`dblocks $x`
+	if [ -z "$result" ] 
+	then
+		echo "dblocks $x outputs nothing." 
+		continue
+	fi
+	result=`echo $result | cut -f2 -d' '`
+	if [ " $expected " -ne " $result " ] 
+	then
+		echo "Mismatch for $x : Expected $expected, got $result"
+ 	else
+		((passed++))
+	fi
+done
+echo Tests: $tests Passed: $passed
