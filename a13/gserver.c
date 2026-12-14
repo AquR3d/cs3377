@@ -8,14 +8,14 @@
 #include <string.h>
 #include <sys/types.h>
 #include <time.h> 
-
+#include <pthread.h>
 void pexit(char *errmsg) {
 	fprintf(stderr, "%s\n", errmsg);
 	exit(1);
 }
 
-string question[1024]; //send this to all clients
-string correctResponse[100] = "100"; //check client response with this string.
+char *question[1024]; //send this to all clients
+char correctResponse[100] = "100"; //check client response with this string.
 int rank = 1;
 
 //function for dedicated server thread
